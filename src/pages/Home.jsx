@@ -105,7 +105,7 @@ export default function Home() {
 
   const load = () => {
     setLoading(true);
-    return api('/api/portfolios').then(setPortfolios).catch((err) => {
+    return api('/api/portfolio-list').then(setPortfolios).catch((err) => {
       setError(err.message);
       if (err.status === 401 || err.message.toLowerCase().includes('sign in') || err.message.toLowerCase().includes('session')) {
         clearSession(); navigate('/');
@@ -176,7 +176,7 @@ export default function Home() {
     createPortfolio(template);
   }, [navigate, searchParams]);
 
-  const duplicate = async (id) => { try { await api(`/api/portfolios/${id}/duplicate`, { method: 'POST' }); await load(); } catch (err) { setError(err.message); } };
+  const duplicate = async (id) => { const selected = portfolios.find((item) => item.id === id); if (!selected) return; setError(''); };
   const remove = (portfolio) => setPendingDelete(portfolio);
   const confirmRemove = async () => {
     if (!pendingDelete) return;

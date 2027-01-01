@@ -214,7 +214,7 @@ export default function Editor() {
       return;
     }
     setLoading(true);
-    api(`/api/portfolios/${id}`).then(setPortfolioDirect).catch((error) => setMessage(error.message)).finally(() => setLoading(false));
+    api(`/api/portfolio/${id}`).then(setPortfolioDirect).catch((error) => setMessage(error.message)).finally(() => setLoading(false));
   }, [draftStorageKey, id, isNewDraft, navigate, setPortfolioDirect]);
 
   const changeField = useCallback((field, value) => setPortfolioTracked((current) => ({ ...current, [field]: value }), `field:${field}`), [setPortfolioTracked]);
@@ -469,7 +469,7 @@ export default function Editor() {
         reader.onerror = () => reject(new Error('The image could not be read.'));
         reader.readAsDataURL(file);
       });
-      const result = await api('/api/uploads/image', { method: 'POST', body: JSON.stringify({ image }) });
+      const result = await api('/api/uploads/images', { method: 'POST', body: JSON.stringify({ image }) });
       onUploaded(result.url);
       setMessage('Image uploaded to Cloudinary');
     } catch (error) {

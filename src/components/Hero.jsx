@@ -27,7 +27,7 @@ export default function Hero({ onStartBuilding }) {
         </div>
 
         <div className="hero__visual">
-          <ProductMockup />
+          <ProductPreview />
         </div>
       </div>
     </section>

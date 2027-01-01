@@ -129,7 +129,7 @@ export default function Templates({ onPick, activeTemplateId, onStartBuilding })
               {activeTemplateId === template.templateId && (
                 <span className="template-card__selected">Selected ✓</span>
               )}
-            </article>
+            </div>
           ))}
         </div>
         {selectedTemplate && <p className="templates__selection-note" aria-live="polite"><strong>{selectedTemplate.name}</strong> selected</p>}
